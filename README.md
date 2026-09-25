@@ -35,7 +35,7 @@ O instalador copia a skill para o Claude Code e cria o seu arquivo de credenciai
 ### 3. Colocar suas credenciais do eProject
 Abra o arquivo criado:
 ```powershell
-notepad $env:USERPROFILE\.claudepontamento\.env
+notepad $env:USERPROFILE\.claude\apontamento\.env
 ```
 Troque pelos seus dados, os mesmos do login no eProject, e salve:
 ```
@@ -48,7 +48,7 @@ Esse arquivo fica **só no seu computador** e nunca vai para o git. Não mande a
 
 Para testar se o login funciona:
 ```powershell
-python $env:USERPROFILE\.claude\skillspontar\eproject.py login
+python $env:USERPROFILE\.claude\skills\apontar\eproject.py login
 ```
 Deve aparecer `OK: <seu nome> ...`.
 
@@ -83,7 +83,7 @@ Seu `.env` e seu `perfil.md` são mantidos.
 ## Problemas comuns
 | Sintoma | O que fazer |
 |---|---|
-| `/apontar` não aparece | Feche e abra o Claude Code. Confira se existe `%USERPROFILE%\.claude\skillspontar\SKILL.md`; se não existir, rode o `install.ps1` de novo. |
+| `/apontar` não aparece | Feche e abra o Claude Code. Confira se existe `%USERPROFILE%\.claude\skills\apontar\SKILL.md`; se não existir, rode o `install.ps1` de novo. |
 | `Login falhou (401)` | E-mail ou senha errados no `.env`. Teste com os mesmos dados no site do eProject. |
 | `Sem credenciais` | O `.env` não existe ou está sem `EPROJECT_EMAIL`/`EPROJECT_SENHA`. Veja o passo 3. |
 | `403 error code: 1010` | Bloqueio do Cloudflare. Rode `install.ps1` para pegar a versão mais nova do script. Se continuar, avise a mantenedora. |
