@@ -44,7 +44,7 @@ EPROJECT_SENHA=sua_senha
 ```
 Esse arquivo fica **só no seu computador** e nunca vai para o git. Não mande a senha no chat do Claude.
 
-> Se você guarda senhas no Obsidian, pode usar `EPROJECT_CRED_NOTE=<caminho da nota>` no lugar do e-mail e da senha. A nota precisa ter uma seção `## eProject` com as linhas `| E-mail | \`...\` |` e `| Senha | \`...\` |`.
+> Se você guarda senhas no Obsidian, pode usar `EPROJECT_CRED_NOTE=<caminho da nota>` no lugar do e-mail e da senha. A nota precisa ter uma seção `## eProject` em forma de tabela, com as linhas **E-mail** e **Senha** e os valores entre crases.
 
 Para testar se o login funciona:
 ```powershell
