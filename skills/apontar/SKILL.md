@@ -5,7 +5,7 @@ description: Apontamento de horas no eProject (TAGAT). Reconstitui o dia da pess
 
 # Apontamento de horas — eProject
 
-Scripts desta skill (rodar com `python`, caminho relativo a esta pasta):
+Scripts desta skill (rodar com `python`, ou `python3` no macOS/Linux, com caminho relativo a esta pasta):
 - `eproject.py` — login, pendentes, histórico, projetos, dia, POST/PUT/GET
 - `sessoes_claude.py <AAAA-MM-DD>` — o que a pessoa digitou no Claude Code nesse dia, por pasta
 

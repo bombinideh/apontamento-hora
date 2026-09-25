@@ -59,6 +59,19 @@ Abra o Claude Code (se já estava aberto, **feche e abra de novo**) e digite:
 ```
 Na primeira vez, ele analisa seu histórico no eProject e monta com você o seu **perfil**: projetos que você usa, horário, local e regras (ex.: "card X vai para o projeto Y"). Ele mostra o perfil e só salva depois do seu ok.
 
+### No Mac
+Os passos são os mesmos. Mudam só os comandos, que vão no app **Terminal**:
+```bash
+python3 --version           # se não tiver: brew install python  (ou python.org)
+cd ~/Desktop
+git clone https://github.com/bombinideh/apontamento-hora.git
+cd apontamento-hora
+bash install.sh
+open -e ~/.claude/apontamento/.env      # preencha e-mail e senha e salve
+python3 ~/.claude/skills/apontar/eproject.py login
+```
+Depois, abra o Claude Code e digite `/apontar`.
+
 ## Uso
 - `/apontar`: lista os dias pendentes e sugere por onde começar.
 - `/apontar ontem` ou `/apontar 24/09`: vai direto para o dia.
@@ -74,10 +87,19 @@ powershell -ExecutionPolicy Bypass -File agendar.ps1 -Remover     # desliga
 ```
 Ele abre um terminal, mostra a grade do dia e **espera o seu ok** antes de lançar. Se o computador estiver desligado ou dormindo no horário, ele abre assim que você voltar. Para abrir na hora, sem esperar o horário, rode `abrir-apontamento.ps1`.
 
+**No Mac:**
+```bash
+bash agendar.sh              # 17:30
+bash agendar.sh 18:00        # outro horário
+bash agendar.sh --remover    # desliga
+```
+Na primeira vez, o macOS pede permissão para o script controlar o **Terminal**. Autorize, ou vá em Ajustes do Sistema → Privacidade e Segurança → Automação. Se o Mac estiver dormindo no horário, ele abre ao acordar. Se estiver desligado, a rotina não roda nesse dia.
+
 ## Atualizar
 ```powershell
 git pull
-powershell -ExecutionPolicy Bypass -File install.ps1
+powershell -ExecutionPolicy Bypass -File install.ps1    # Windows
+bash install.sh                                          # Mac
 ```
 Seu `.env` e seu `perfil.md` são mantidos.
 
@@ -96,7 +118,8 @@ Seu `.env` e seu `perfil.md` são mantidos.
 | `Login falhou (401)` | E-mail ou senha errados no `.env`. Teste com os mesmos dados no site do eProject. |
 | `Sem credenciais` | O `.env` não existe ou está sem `EPROJECT_EMAIL`/`EPROJECT_SENHA`. Veja o passo 3. |
 | `403 error code: 1010` | Bloqueio do Cloudflare. Rode `install.ps1` para pegar a versão mais nova do script. Se continuar, avise a mantenedora. |
-| `python` não é reconhecido | O Python não está no PATH. Reinstale marcando "Add Python to PATH". |
+| `python` não é reconhecido | Windows: o Python não está no PATH, reinstale marcando "Add Python to PATH". Mac: use `python3`. |
+| Mac: `permission denied` ao rodar um `.sh` | Rode com `bash install.sh`, ou dê permissão com `chmod +x *.sh`. |
 | Ele não acha reuniões ou conversas | Confira se os conectores Microsoft 365 e Atlassian estão ativos no claude.ai. |
 | Lançamento recusado por horário | O eProject não aceita horários sobrepostos. Veja o que já está lançado no dia e ajuste. |
 
