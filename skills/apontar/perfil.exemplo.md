@@ -11,8 +11,17 @@
 - Trabalho fora do expediente: não aponta / aponta como banco de horas / perguntar
 - Banco de horas: N (padrão)
 
-## Local
-- Padrão: PR (presencial) ou RM (home office); perguntar quando não souber
+## Local (escala semanal)
+| Dia | Local |
+|---|---|
+| Segunda | PR |
+| Terça | RM |
+| Quarta | PR |
+| Quinta | PR |
+| Sexta | PR |
+
+- PR = presencial, RM = home office. A escala é o padrão: na grade, mostre o local previsto e deixe a pessoa corrigir se mudou.
+- Exceções conhecidas: (ex.: "a cada 15 dias a terça é presencial")
 
 ## Projetos que uso
 | Cliente | id_cliente | Projeto | id_projeto | Quando usar |

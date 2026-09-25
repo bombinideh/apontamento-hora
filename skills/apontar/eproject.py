@@ -114,6 +114,14 @@ def _cmd_historico():
     for k, n in c.most_common():
         print(" ", k, n)
     print("\nLocal:", dict(collections.Counter(x["fl_locaaponhora"] for x in d)))
+    from datetime import date
+    por_dia = collections.defaultdict(collections.Counter)
+    for dia, loc in {(x["dt_inicaponhora"][:10], x["fl_locaaponhora"]) for x in d}:
+        por_dia[date.fromisoformat(dia).weekday()][loc] += 1
+    print("Local por dia da semana (qtd de dias):")
+    for wd in range(7):
+        if por_dia[wd]:
+            print(f"  {['seg','ter','qua','qui','sex','sáb','dom'][wd]}: {dict(por_dia[wd])}")
     print("Banco de horas:", dict(collections.Counter(x["fl_bancaponhora"] for x in d)))
     print("Início mais comum:", collections.Counter(x["dt_inicaponhora"][11:16] for x in d).most_common(3))
     print("Fim mais comum:", collections.Counter(x["dt_finaaponhora"][11:16] for x in d).most_common(3))

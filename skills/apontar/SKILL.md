@@ -18,6 +18,7 @@ Configuração pessoal (fora do git): `~/.claude/apontamento/`
 2. Rode `python eproject.py historico` e monte `~/.claude/apontamento/perfil.md` a partir de `perfil.exemplo.md`. Preencha projetos, atividades, local e horário com base no histórico.
 3. Pergunte o que o histórico não responde:
    - horário padrão e almoço;
+   - **escala de local por dia da semana** (presencial × home office). Proponha a escala a partir de "Local por dia da semana" do histórico e peça confirmação;
    - quais cards/projetos do Jira caem em qual projeto do eProject;
    - se aponta trabalho fora do expediente;
    - se usa banco de horas.
@@ -45,7 +46,8 @@ Leia o `perfil.md` antes. Colete em paralelo:
 - Mostre primeiro um resumo das evidências por horário e depois uma tabela: `# | Horário | Projeto | Chamado | Descrição`.
 - Blocos contínuos, sem sobreposição, respeitando almoço e horário do perfil. Quando houver trabalho em paralelo, divida em blocos e deixe a pessoa decidir.
 - Com card no Jira, a descrição é o **título do card**. Sem card, escreva uma descrição curta e objetiva do que foi feito. Reunião sem card: use o assunto da reunião.
-- Marque com ❓ o que for suposição e pergunte só o que falta: local, início e fim, lacunas.
+- **Local:** use a escala semanal do perfil e mostre-a no cabeçalho da grade ("local previsto: presencial (sexta)"). Só pergunte se o perfil não tiver escala ou se as evidências contradizerem (ex.: "estou em casa"). Se a pessoa corrigir, lance como ela disse.
+- Marque com ❓ o que for suposição e pergunte só o que falta: início e fim, lacunas.
 - Trabalho fora do expediente: siga o perfil. Se o perfil não disser nada, pergunte.
 
 ## 3. Lançar (só depois do "ok" explícito)
