@@ -23,6 +23,13 @@ else
   echo "Credenciais já existem em $CONFIG/.env (mantidas)."
 fi
 
+# se a rotina das 17:30 estiver agendada, atualiza a cópia usada pelo launchd (ver agendar.sh)
+if [ -f "$CONFIG/abrir-apontamento.sh" ]; then
+  cp "$DIR/abrir-apontamento.sh" "$CONFIG/abrir-apontamento.sh"
+  chmod +x "$CONFIG/abrir-apontamento.sh"
+  echo "Rotina agendada atualizada."
+fi
+
 if ! command -v python3 >/dev/null 2>&1 && ! command -v python >/dev/null 2>&1; then
   echo "ATENÇÃO: Python não encontrado. Instale com: brew install python  (ou pelo python.org)"
 fi

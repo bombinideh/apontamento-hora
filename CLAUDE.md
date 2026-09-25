@@ -15,3 +15,7 @@ Este repositório é a fonte da skill `/apontar`, usada pelo setor de Inovação
 - As datas vão sem fuso (horário local). O GET devolve com "Z", mas também é horário local.
 - No Git Bash, passe os caminhos da API sem barra inicial, porque `/x` vira um caminho do Windows.
 - No Windows, `python -c` com "—" ou acentos corrompe o texto. Grave o JSON em arquivo.
+
+## Aprendizados do macOS
+- O launchd **não pode ler scripts em ~/Documents, ~/Desktop ou ~/Downloads**, por causa da privacidade do macOS (TCC). O erro é `Operation not permitted`, com exit 126. Por isso o `agendar.sh` copia o `abrir-apontamento.sh` para `~/.claude/apontamento/` e o plist chama essa cópia. O `install.sh` atualiza a cópia, se ela existir. Se você mudar o `abrir-apontamento.sh`, lembre que os usuários precisam rodar `install.sh` de novo.
+- Na primeira execução, o macOS pede permissão de Automação para controlar o Terminal.

@@ -8,10 +8,13 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 LABEL="br.com.tagat.apontamento"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+# o launchd não lê scripts em ~/Documents, ~/Desktop ou ~/Downloads (privacidade do macOS):
+# o agendamento chama uma cópia do script fora dessas pastas
+RUNNER="$HOME/.claude/apontamento/abrir-apontamento.sh"
 
 if [ "${1:-}" = "--remover" ]; then
   launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
-  rm -f "$PLIST"
+  rm -f "$PLIST" "$RUNNER"
   echo "Agendamento removido."
   exit 0
 fi
@@ -25,6 +28,10 @@ for DIA in 1 2 3 4 5; do  # 1 = segunda ... 5 = sexta
 "
 done
 
+mkdir -p "$(dirname "$RUNNER")"
+cp "$DIR/abrir-apontamento.sh" "$RUNNER"
+chmod +x "$RUNNER"
+
 mkdir -p "$HOME/Library/LaunchAgents"
 cat > "$PLIST" <<PL
 <?xml version="1.0" encoding="UTF-8"?>
@@ -33,7 +40,7 @@ cat > "$PLIST" <<PL
 <dict>
   <key>Label</key><string>$LABEL</string>
   <key>ProgramArguments</key>
-  <array><string>/bin/bash</string><string>$DIR/abrir-apontamento.sh</string></array>
+  <array><string>/bin/bash</string><string>$RUNNER</string></array>
   <key>StartCalendarInterval</key>
   <array>
 $INTERVALOS  </array>
