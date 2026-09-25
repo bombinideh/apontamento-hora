@@ -65,6 +65,15 @@ Na primeira vez, ele analisa seu histórico no eProject e monta com você o seu 
 
 Nada é lançado sem a sua confirmação. Para corrigir um lançamento, é só pedir, e ele edita via API.
 
+## Abrir sozinho no fim do dia (opcional)
+Para o Claude abrir sozinho às 17:30, de segunda a sexta, com o `/apontar hoje` já rodando:
+```powershell
+powershell -ExecutionPolicy Bypass -File agendar.ps1              # 17:30
+powershell -ExecutionPolicy Bypass -File agendar.ps1 -Hora 18:00  # outro horário
+powershell -ExecutionPolicy Bypass -File agendar.ps1 -Remover     # desliga
+```
+Ele abre um terminal, mostra a grade do dia e **espera o seu ok** antes de lançar. Se o computador estiver desligado ou dormindo no horário, ele abre assim que você voltar. Para abrir na hora, sem esperar o horário, rode `abrir-apontamento.ps1`.
+
 ## Atualizar
 ```powershell
 git pull
