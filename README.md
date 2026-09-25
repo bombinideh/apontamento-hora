@@ -6,18 +6,58 @@ Skill do Claude Code para o apontamento no eProject. Ela faz quatro coisas:
 - propõe a grade de horas;
 - lança no eProject **só depois do seu ok**.
 
-## Instalação (uma vez)
-1. **Pré-requisitos**
-   - Claude Code e Python 3.10 ou superior.
-   - No claude.ai, em Configurações → Conectores, ative **Microsoft 365** (agenda, e-mail e Teams) e **Atlassian** (Jira). Sem eles, a skill funciona, mas com menos evidências.
-2. Clone este repositório e rode:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File install.ps1
-   ```
-3. Abra `%USERPROFILE%\.claude\apontamento\.env` e preencha seu e-mail e senha do eProject.
-   Esse arquivo fica **só no seu computador** e nunca vai para o git.
-   - Se você guarda senhas no Obsidian, use `EPROJECT_CRED_NOTE=<caminho da nota>` no lugar do e-mail e da senha. A nota precisa ter uma seção `## eProject` com as linhas `| E-mail | \`...\` |` e `| Senha | \`...\` |`.
-4. No Claude Code, digite **`/apontar`**. Na primeira vez, ele analisa seu histórico no eProject e monta com você o seu `perfil.md`: projetos, horários, local e regras.
+## Instalação (uma vez, uns 5 minutos)
+
+### 1. Pré-requisitos
+- **Claude Code** instalado e logado com a sua conta.
+- **Python 3.10 ou superior.** Confira no terminal:
+  ```powershell
+  python --version
+  ```
+  Se der erro ou a versão for menor, instale pelo [python.org](https://www.python.org/downloads/) e marque **"Add Python to PATH"** na instalação.
+- **Git**: confira com `git --version`. Se não tiver, instale pelo [git-scm.com](https://git-scm.com/download/win).
+- **Conectores no claude.ai** (recomendado). Em [claude.ai](https://claude.ai), vá em **Configurações → Conectores** e ative:
+  - **Microsoft 365**: agenda, e-mails e Teams, para lembrar reuniões e conversas;
+  - **Atlassian**: Jira, para achar os cards e os títulos.
+
+  Sem os conectores a skill funciona, mas encontra menos evidências do seu dia.
+
+### 2. Baixar e instalar
+No PowerShell, escolha uma pasta onde guardar o projeto (ex.: `Desktop`) e rode:
+```powershell
+cd $env:USERPROFILE\Desktop
+git clone https://github.com/bombinideh/apontamento-hora.git
+cd apontamento-hora
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+O instalador copia a skill para o Claude Code e cria o seu arquivo de credenciais.
+
+### 3. Colocar suas credenciais do eProject
+Abra o arquivo criado:
+```powershell
+notepad $env:USERPROFILE\.claudepontamento\.env
+```
+Troque pelos seus dados, os mesmos do login no eProject, e salve:
+```
+EPROJECT_EMAIL=seu.email@tagat.com.br
+EPROJECT_SENHA=sua_senha
+```
+Esse arquivo fica **só no seu computador** e nunca vai para o git. Não mande a senha no chat do Claude.
+
+> Se você guarda senhas no Obsidian, pode usar `EPROJECT_CRED_NOTE=<caminho da nota>` no lugar do e-mail e da senha. A nota precisa ter uma seção `## eProject` com as linhas `| E-mail | \`...\` |` e `| Senha | \`...\` |`.
+
+Para testar se o login funciona:
+```powershell
+python $env:USERPROFILE\.claude\skillspontar\eproject.py login
+```
+Deve aparecer `OK: <seu nome> ...`.
+
+### 4. Primeiro uso
+Abra o Claude Code (se já estava aberto, **feche e abra de novo**) e digite:
+```
+/apontar
+```
+Na primeira vez, ele analisa seu histórico no eProject e monta com você o seu **perfil**: projetos que você usa, horário, local e regras (ex.: "card X vai para o projeto Y"). Ele mostra o perfil e só salva depois do seu ok.
 
 ## Uso
 - `/apontar`: lista os dias pendentes e sugere por onde começar.
@@ -39,6 +79,17 @@ Seu `.env` e seu `perfil.md` são mantidos.
 | Credenciais | `~/.claude/apontamento/.env` | **não** |
 | Seu perfil | `~/.claude/apontamento/perfil.md` | **não** |
 | Token de sessão | `~/.claude/apontamento/.token` | **não** |
+
+## Problemas comuns
+| Sintoma | O que fazer |
+|---|---|
+| `/apontar` não aparece | Feche e abra o Claude Code. Confira se existe `%USERPROFILE%\.claude\skillspontar\SKILL.md`; se não existir, rode o `install.ps1` de novo. |
+| `Login falhou (401)` | E-mail ou senha errados no `.env`. Teste com os mesmos dados no site do eProject. |
+| `Sem credenciais` | O `.env` não existe ou está sem `EPROJECT_EMAIL`/`EPROJECT_SENHA`. Veja o passo 3. |
+| `403 error code: 1010` | Bloqueio do Cloudflare. Rode `install.ps1` para pegar a versão mais nova do script. Se continuar, avise a mantenedora. |
+| `python` não é reconhecido | O Python não está no PATH. Reinstale marcando "Add Python to PATH". |
+| Ele não acha reuniões ou conversas | Confira se os conectores Microsoft 365 e Atlassian estão ativos no claude.ai. |
+| Lançamento recusado por horário | O eProject não aceita horários sobrepostos. Veja o que já está lançado no dia e ajuste. |
 
 ## Manutenção
 Responsável: Deborah Bombini (Inovação). Sugestões e ajustes: fale com ela ou abra um PR.
