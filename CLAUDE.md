@@ -12,6 +12,7 @@ Este repositório é a fonte da skill `/apontar`, usada pelo setor de Inovação
 - `GET /apontamentos?page=1&limit=10000` devolve só os apontamentos do usuário logado, com `projeto` e `tarefa` aninhados.
 - `GET /projetos?page=1&limit=10000` e `GET /clientes` existem. `/tarefas` não existe.
 - A edição é feita com `PUT /apontamentos/{id}` e o body completo. PATCH retorna 404.
+- `DELETE /apontamentos/{id}` existe (id inexistente → 404 "Apontamento não encontrado"; PATCH → 404 "Cannot PATCH", rota inexistente).
 - As datas vão sem fuso (horário local). O GET devolve com "Z", mas também é horário local.
 - No Git Bash, passe os caminhos da API sem barra inicial, porque `/x` vira um caminho do Windows.
 - No Windows, `python -c` com "—" ou acentos corrompe o texto. Grave o JSON em arquivo.

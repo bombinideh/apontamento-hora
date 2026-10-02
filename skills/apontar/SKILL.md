@@ -6,7 +6,7 @@ description: Apontamento de horas no eProject (TAGAT). Reconstitui o dia da pess
 # Apontamento de horas — eProject
 
 Scripts desta skill (rodar com `python`, ou `python3` no macOS/Linux, com caminho relativo a esta pasta):
-- `eproject.py` — login, pendentes, histórico, projetos, dia, POST/PUT/GET
+- `eproject.py` — login, pendentes, histórico, projetos, dia, POST/PUT/DELETE/GET
 - `sessoes_claude.py <AAAA-MM-DD>` — o que a pessoa digitou no Claude Code nesse dia, por pasta
 
 Configuração pessoal (fora do git): `~/.claude/apontamento/`
@@ -55,6 +55,7 @@ Leia o `perfil.md` antes. Colete em paralelo:
 - Não use `python -c` com acentos ou "—" no Windows. Sempre use o arquivo JSON.
 - Confira com `python eproject.py dia <data>` e mostre a tabela final.
 - Corrigir: `PUT apontamentos/<id_aponhora>` com o body completo (PATCH não existe). Só com o ok da pessoa.
+- Apagar ou juntar blocos: `DELETE apontamentos/<id_aponhora>`. Para juntar blocos seguidos do mesmo chamado, estenda o primeiro com PUT e apague os outros. Só com o ok da pessoa, porque não dá para desfazer.
 
 ## Payload
 ```json

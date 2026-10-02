@@ -15,6 +15,7 @@ Uso (passe o caminho SEM barra inicial: o Git Bash transforma "/x" em caminho do
     python eproject.py pendentes [dias]           dias úteis incompletos (padrão: últimos 30 dias)
     python eproject.py POST apontamentos lote.json    lança um objeto ou uma lista
     python eproject.py PUT apontamentos/123 item.json edita (body completo)
+    python eproject.py DELETE apontamentos/123        apaga
     python eproject.py GET "apontamentos?page=1&limit=10000"
 """
 import collections, json, os, re, sys, urllib.request, urllib.error
