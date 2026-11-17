@@ -7,7 +7,7 @@ description: Apontamento de horas no eProject (TAGAT). Reconstitui o dia da pess
 
 Scripts desta skill (rodar com `python`, ou `python3` no macOS/Linux, com caminho relativo a esta pasta):
 - `eproject.py` — login, pendentes, histórico, projetos, dia, POST/PUT/DELETE/GET
-- `sessoes_claude.py <AAAA-MM-DD>` — o que a pessoa digitou no Claude Code nesse dia, por pasta
+- `sessoes_claude.py <AAAA-MM-DD> [--reunioes "HH:MM-HH:MM=Nome,..."]` — o que a pessoa digitou no Claude Code nesse dia, por pasta. Também mostra o tempo ativo por pasta em janelas de 30 min e, com `--reunioes`, o que ela fez durante cada reunião
 
 Configuração pessoal (fora do git): `~/.claude/apontamento/`
 - `.env` — credenciais (`EPROJECT_EMAIL`/`EPROJECT_SENHA` ou `EPROJECT_CRED_NOTE`)
@@ -38,13 +38,15 @@ Leia o `perfil.md` antes. Colete em paralelo:
 - **Outlook** (conector Microsoft 365): `outlook_calendar_search` do dia (reuniões) e e-mails enviados (`folderName: "Sent Items"` + datas).
 - **Teams**: `chat_message_search` com `sender` = e-mail da pessoa no dia. Pagine com `offset`.
 - **Jira** (conector Atlassian): issues com `assignee = currentUser() OR worklogAuthor = currentUser()` e `updated` no dia. Use `getJiraIssue` para ver título, descrição e épico pai.
-- `python sessoes_claude.py <data>`: costuma ser a melhor fonte, porque mostra em que pasta ela trabalhou e quando.
+- `python sessoes_claude.py <data>`: costuma ser a melhor fonte, porque mostra em que pasta ela trabalhou e quando. Rode **depois** de buscar o calendário e passe as reuniões em horário de Brasília: `--reunioes "14:00-15:00=Marketplace,17:00-17:30=Squad"`.
 
 ⚠️ O Outlook e o Teams devolvem horários em **UTC**. Subtraia 3h (Brasília).
 
 ## 2. Propor a grade
 - Mostre primeiro um resumo das evidências por horário e depois uma tabela: `# | Horário | Projeto | Chamado | Descrição`.
-- Blocos contínuos, sem sobreposição, respeitando almoço e horário do perfil. Quando houver trabalho em paralelo, divida em blocos e deixe a pessoa decidir.
+- Blocos contínuos, sem sobreposição, respeitando almoço e horário do perfil.
+- **Trabalho em paralelo:** use a seção "Tempo por pasta" do `sessoes_claude.py` para dividir. Num trecho com várias pastas, distribua o tempo pela soma das porcentagens das janelas, em blocos de pelo menos 15 min. Mostre a conta junto da grade (ex.: "10:00–12:00: Marketplace ~45%, Nexo ~35%, SuperMind ~20%"). Janelas com poucos "min ativos" indicam pausa, reunião ou trabalho fora do Claude Code. Não as trate como tempo da pasta.
+- **Reunião × atividade:** se a seção "Atividade durante as reuniões" trouxer ⚠, a reunião pode ter mudado de horário, sido mais curta ou não ter acontecido. Proponha o horário mais provável, olhando onde a atividade some (ex.: "14:00–14:30 só 3 min ativos → reunião provavelmente 14:00–14:30"), marque com ❓ e pergunte. Mensagens da pessoa no chat da reunião (Teams) indicam que ela aconteceu.
 - Com card no Jira, a descrição é o **título do card**. Sem card, escreva uma descrição curta e objetiva do que foi feito. Reunião sem card: use o assunto da reunião.
 - **Local:** use a escala semanal do perfil e mostre-a no cabeçalho da grade ("local previsto: presencial (sexta)"). Só pergunte se o perfil não tiver escala ou se as evidências contradizerem (ex.: "estou em casa"). Se a pessoa corrigir, lance como ela disse.
 - Marque com ❓ o que for suposição e pergunte só o que falta: início e fim, lacunas.
